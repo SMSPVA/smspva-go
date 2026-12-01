@@ -52,6 +52,7 @@ Generated from the shared SDK contracts. All methods accept a context and option
 | `client.Rental.GetOrders` | `GET /api/rent.php?method=orders` |
 | `client.Rental.Activate` | `GET /api/rent.php?method=activate` |
 | `client.Rental.GetSms` | `GET /api/rent.php?method=sms` |
+| `client.Rental.GetProlongPrice` | `GET /api/rent.php?method=get_prolong_price` |
 | `client.Rental.Prolong` | `GET /api/rent.php?method=prolong` |
 | `client.Rental.ProlongByDays` | `GET /api/rent.php?method=prolong_max` |
 | `client.Rental.DeleteOrder` | `GET /api/rent.php?method=delete` |

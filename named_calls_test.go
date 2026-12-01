@@ -254,6 +254,13 @@ var namedCalls = map[string]func(context.Context, *Client, json.RawMessage) (Res
 		}
 		return c.Rental.GetSms(ctx, p)
 	},
+	"rental.getProlongPrice": func(ctx context.Context, c *Client, raw json.RawMessage) (Response, error) {
+		var p RentalGetProlongPriceParams
+		if err := json.Unmarshal(raw, &p); err != nil {
+			return Response{}, err
+		}
+		return c.Rental.GetProlongPrice(ctx, p)
+	},
 	"rental.prolong": func(ctx context.Context, c *Client, raw json.RawMessage) (Response, error) {
 		var p RentalProlongParams
 		if err := json.Unmarshal(raw, &p); err != nil {

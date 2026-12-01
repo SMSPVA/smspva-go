@@ -240,9 +240,10 @@ func (r *Rental) GetDefaultServices(ctx context.Context, options ...RequestOptio
 }
 
 type RentalGetCountriesByServiceParams struct {
-	Service *string "json:\"service,omitempty\"" // Required.
-	Dtype   *string "json:\"dtype,omitempty\""   // Required.
-	Dcount  *int64  "json:\"dcount,omitempty\""  // Optional.
+	Service        *string "json:\"service,omitempty\""         // Required.
+	Dtype          *string "json:\"dtype,omitempty\""           // Required.
+	Dcount         *int64  "json:\"dcount,omitempty\""          // Optional.
+	OperatorPrices *int64  "json:\"operator_prices,omitempty\"" // Optional.
 }
 
 // GetCountriesByService calls GET /api/rent.php?method=get_country_by_service.
@@ -263,10 +264,11 @@ func (r *Rental) GetData(ctx context.Context, params RentalGetDataParams, option
 }
 
 type RentalGetDataWithProvidersParams struct {
-	Country *string "json:\"country,omitempty\"" // Required.
-	Dtype   *string "json:\"dtype,omitempty\""   // Optional.
-	Dcount  *int64  "json:\"dcount,omitempty\""  // Optional.
-	Extend  *string "json:\"extend,omitempty\""  // Optional.
+	Country        *string "json:\"country,omitempty\""         // Required.
+	Dtype          *string "json:\"dtype,omitempty\""           // Optional.
+	Dcount         *int64  "json:\"dcount,omitempty\""          // Optional.
+	Extend         *string "json:\"extend,omitempty\""          // Optional.
+	OperatorPrices *int64  "json:\"operator_prices,omitempty\"" // Optional.
 }
 
 // GetDataWithProviders calls GET /api/rent.php?method=getdataWithProviders.
@@ -388,6 +390,16 @@ type RentalGetSmsParams struct {
 // GetSms calls GET /api/rent.php?method=sms.
 func (r *Rental) GetSms(ctx context.Context, params RentalGetSmsParams, options ...RequestOption) (Response, error) {
 	return r.client.call(ctx, "rental.getSms", params, options...)
+}
+
+type RentalGetProlongPriceParams struct {
+	ID   *int64 "json:\"id,omitempty\""   // Required.
+	Days *int64 "json:\"days,omitempty\"" // Required.
+}
+
+// GetProlongPrice calls GET /api/rent.php?method=get_prolong_price.
+func (r *Rental) GetProlongPrice(ctx context.Context, params RentalGetProlongPriceParams, options ...RequestOption) (Response, error) {
+	return r.client.call(ctx, "rental.getProlongPrice", params, options...)
 }
 
 type RentalProlongParams struct {
