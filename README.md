@@ -1,11 +1,11 @@
 # SMSPVA Go SDK
 
-Official Go client for [SMSPVA](https://smspva.com/), a service for receiving verification SMS, renting phone numbers and renting private email addresses. Covers all 61 methods in Activation V2 (25), Rental (22) and Private Email (14). Requires Go 1.22+ and uses only the standard library. This is an alpha release. Alternative API is excluded.
+Official Go client for [SMSPVA](https://smspva.com/), a service for receiving verification SMS, renting phone numbers and renting private email addresses. Covers all 62 methods in Activation V2 (25), Rental (23) and Private Email (14). Requires Go 1.22+ and uses only the standard library. Alternative API is excluded.
 
 ## Installation
 
 ```sh
-go get github.com/SMSPVA/smspva-go@v0.1.0-alpha.3
+go get github.com/SMSPVA/smspva-go@v0.1.0
 ```
 
 [Sign in to your SMSPVA account](https://smspva.com/signin.html), open **Profile and ApiKey**, and set **`SMSPVA_API_KEY`** in your server environment. Keep it out of source control. The example reads your balance and reference lists; it does not create an order.
@@ -139,3 +139,9 @@ The SDK preserves `Operator`, `Country`, `Services`, `Rating` and `ServiceRating
 Call the Activation methods in this order: `RepeatNumber`, `GetPhoneStatus`, `StartSms`, `ReceiveSms`. Use a number previously paid for on the same service and carry the new order ID through the remaining calls. Request a new code in the target service after starting SMS reception.
 
 HTTP 202 with NUMBER_NOT_READY includes retryAfter in seconds. For PHONE_NOT_READY, wait five seconds. Wait 30 seconds between SMS checks while the order is active. Receiving a new paid SMS can incur a charge. If the number request has an uncertain outcome, inspect current orders before retrying.
+
+## Rental pricing and partial results
+
+The SDK includes `client.Rental.GetProlongPrice` to quote an active rental extension before paying. Send the order `id` and actual number of `days`; read `data.price` in USD. The quote does not extend the rental. See the [extension price reference](https://docs.smspva.com/en/docs/rental/prolong-price/).
+
+Use optional `operator_prices=1` with countries-by-service or data-by-provider calls to request operator tariffs. Price entries do not imply stock; inspect the corresponding counts. `catalogue_rate` can be absent when no operator has stock. Multi-service creation can return order objects and error strings in the same `data` array even when `status=1`: inspect each item and do not retry the whole purchase automatically. Responses preserve the API values, including string or integer `until` fields.

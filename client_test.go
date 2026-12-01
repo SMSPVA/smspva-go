@@ -55,10 +55,10 @@ func jsonEqual(a, b []byte) bool {
 
 const secret = "go-local-key-+&?=/"
 
-func TestAll56NamedMethodsWire(t *testing.T) {
+func TestAll62NamedMethodsWire(t *testing.T) {
 	cases := fixtures(t)
-	if len(cases) != 61 || len(namedCalls) != 61 {
-		t.Fatal("Expected all61namedmethods")
+	if len(cases) != 62 || len(namedCalls) != 62 {
+		t.Fatal("Expected all 62 named methods")
 	}
 	var current fixture
 	var calls int
@@ -124,7 +124,7 @@ func TestAll56NamedMethodsWire(t *testing.T) {
 			}
 		})
 	}
-	if calls != 61 {
+	if calls != 62 {
 		t.Fatalf("Expected56calls,got%d", calls)
 	}
 }

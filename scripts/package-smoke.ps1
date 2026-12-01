@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $moduleRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $checkRoot = Join-Path $moduleRoot '.checks'
 New-Item -ItemType Directory -Force $checkRoot | Out-Null
-$archive = Join-Path $checkRoot 'smspva-go-0.1.0-alpha.1.zip'
+$archive = Join-Path $checkRoot 'smspva-go-0.1.0.zip'
 $sources = @('LICENSE','doc.go','go.mod','contracts.json','README.md','METHODS.md','client.go','errors.go','polling.go','resources.go','client_test.go','named_calls_test.go','testdata') | ForEach-Object { Join-Path $moduleRoot $_ }
 Compress-Archive -LiteralPath $sources -DestinationPath $archive -Force
 $smokeRoot = Join-Path $checkRoot ('install-' + [guid]::NewGuid().ToString('N'))
