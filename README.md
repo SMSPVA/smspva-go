@@ -5,7 +5,7 @@ Official Go client for [SMSPVA](https://smspva.com/), a service for receiving ve
 ## Installation
 
 ```sh
-go get github.com/SMSPVA/smspva-go@v0.1.0
+go get github.com/SMSPVA/smspva-go@v0.2.0
 ```
 
 [Sign in to your SMSPVA account](https://smspva.com/signin.html), open **Profile and ApiKey**, and set **`SMSPVA_API_KEY`** in your server environment. Keep it out of source control. The example reads your balance and reference lists; it does not create an order.
@@ -145,3 +145,21 @@ HTTP 202 with NUMBER_NOT_READY includes retryAfter in seconds. For PHONE_NOT_REA
 The SDK includes `client.Rental.GetProlongPrice` to quote an active rental extension before paying. Send the order `id` and actual number of `days`; read `data.price` in USD. The quote does not extend the rental. See the [extension price reference](https://docs.smspva.com/en/docs/rental/prolong-price/).
 
 Use optional `operator_prices=1` with countries-by-service or data-by-provider calls to request operator tariffs. Price entries do not imply stock; inspect the corresponding counts. `catalogue_rate` can be absent when no operator has stock. Multi-service creation can return order objects and error strings in the same `data` array even when `status=1`: inspect each item and do not retry the whole purchase automatically. Responses preserve the API values, including string or integer `until` fields.
+
+## Rental numbers with voice calls
+
+Check stock for the country and duration you plan to rent. This example only reads availability.
+
+```go
+stock, err := client.Rental.GetCountWithProviders(ctx, smspva.RentalGetCountWithProvidersParams{
+    Country: smspva.Ptr("UK"), Dtype: smspva.Ptr("week"), Dcount: smspva.Ptr(int64(1)), VoiceCount: smspva.Ptr(int64(1)),
+})
+if err != nil { return err }
+fmt.Println(stock)
+```
+
+Use `VoiceCount` and `Voice` in requests. The SDK sends `voicecount` and `voice` on the wire. With `voicecount=1`, the result includes `AmountVoice` per operator. Subtract it from `Amount` for SMS-only stock. A missing operator in the voice breakdown counts as zero. The other rental catalogs use `voiceCount`.
+
+For single or multi-service creation, omit `voice` or use `0` for any number, `-1` for SMS only, and `1` for SMS and calls. Service restrictions apply even when stock is positive. One unsupported service rejects the entire voice request. Check the assigned number in `orders` where `voice` can be true, false or null (unknown). Rental modes differ from Activation V2.
+
+Use keyed struct literals for rental request parameters. Positional literals need to account for the added fields.

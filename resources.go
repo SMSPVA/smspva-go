@@ -244,6 +244,7 @@ type RentalGetCountriesByServiceParams struct {
 	Dtype          *string "json:\"dtype,omitempty\""           // Required.
 	Dcount         *int64  "json:\"dcount,omitempty\""          // Optional.
 	OperatorPrices *int64  "json:\"operator_prices,omitempty\"" // Optional.
+	VoiceCount     *int64  "json:\"voicecount,omitempty\""      // Optional.
 }
 
 // GetCountriesByService calls GET /api/rent.php?method=get_country_by_service.
@@ -269,6 +270,7 @@ type RentalGetDataWithProvidersParams struct {
 	Dcount         *int64  "json:\"dcount,omitempty\""          // Optional.
 	Extend         *string "json:\"extend,omitempty\""          // Optional.
 	OperatorPrices *int64  "json:\"operator_prices,omitempty\"" // Optional.
+	VoiceCount     *int64  "json:\"voicecount,omitempty\""      // Optional.
 }
 
 // GetDataWithProviders calls GET /api/rent.php?method=getdataWithProviders.
@@ -288,9 +290,10 @@ func (r *Rental) GetCount(ctx context.Context, params RentalGetCountParams, opti
 }
 
 type RentalGetCountWithProvidersParams struct {
-	Country *string "json:\"country,omitempty\"" // Required.
-	Dtype   *string "json:\"dtype,omitempty\""   // Optional.
-	Dcount  *int64  "json:\"dcount,omitempty\""  // Optional.
+	Country    *string "json:\"country,omitempty\""    // Required.
+	Dtype      *string "json:\"dtype,omitempty\""      // Optional.
+	Dcount     *int64  "json:\"dcount,omitempty\""     // Optional.
+	VoiceCount *int64  "json:\"voicecount,omitempty\"" // Optional.
 }
 
 // GetCountWithProviders calls GET /api/rent.php?method=getCountWithProviders.
@@ -332,6 +335,7 @@ type RentalCreateParams struct {
 	Service    *string "json:\"service,omitempty\""     // Required.
 	Provider   *string "json:\"provider,omitempty\""    // Optional.
 	PartnerKey *string "json:\"partner_key,omitempty\"" // Optional.
+	Voice      *int64  "json:\"voice,omitempty\""       // Optional.
 }
 
 // Create calls GET /api/rent.php?method=create.
@@ -347,6 +351,7 @@ type RentalCreateMultiParams struct {
 	Services   *string "json:\"services,omitempty\""    // Required.
 	Provider   *string "json:\"provider,omitempty\""    // Optional.
 	PartnerKey *string "json:\"partner_key,omitempty\"" // Optional.
+	Voice      *int64  "json:\"voice,omitempty\""       // Optional.
 }
 
 // CreateMulti calls GET /api/rent.php?method=create_multi.

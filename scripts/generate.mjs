@@ -8,7 +8,7 @@ await writeFile(new URL('contracts.json',root),JSON.stringify(manifest,null,2)+'
 await mkdir(new URL('testdata/',root),{recursive:true});
 await writeFile(new URL('testdata/cases.json',root),await readFile(new URL('../testdata/cases.json',import.meta.url),'utf8'));
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const field=s=>({orderid:'OrderID',order_id:'OrderID',partnerkey:'PartnerKey',partner_key:'PartnerKey',id:'ID'}[s]??s.split(/[_-]/).map(cap).join(''));
+const field=s=>({orderid:'OrderID',order_id:'OrderID',partnerkey:'PartnerKey',partner_key:'PartnerKey',voicecount:'VoiceCount',id:'ID'}[s]??s.split(/[_-]/).map(cap).join(''));
 let source='// Code generated from sdk/contracts.json. DO NOT EDIT.\npackage smspva\n\nimport "context"\n\n';
 let tests='// Code generated from sdk/contracts.json. DO NOT EDIT.\npackage smspva\n\nimport ("context";"encoding/json")\n\nvar namedCalls=map[string]func(context.Context,*Client,json.RawMessage)(Response,error){\n';
 let index='# Go SDK methods\n\nGenerated from the shared SDK contracts. All methods accept a context and optional request options. Request fields are pointers: nil omits a field. `Ptr(value)` creates a pointer.\n\n';
