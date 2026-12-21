@@ -53,6 +53,37 @@ func jsonEqual(a, b []byte) bool {
 	return e == nil && reflect.DeepEqual(x, y)
 }
 
+func TestRentalVoice(t *testing.T) {
+	queries := make(chan url.Values, 8)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		queries <- r.URL.Query()
+		fmt.Fprint(w, `{"status":1,"data":[]}`)
+	}))
+	defer server.Close()
+	client := makeClient(t, Options{APIKey: secret, RentalBaseURL: server.URL})
+	params := RentalCreateParams{Country: Ptr("UK"), Service: Ptr("opt20"), Dtype: Ptr("week"), Dcount: Ptr(int64(1))}
+	for _, voice := range []*int64{nil, Ptr(int64(-1)), Ptr(int64(0)), Ptr(int64(1))} {
+		params.Voice = voice
+		if _, err := client.Rental.Create(context.Background(), params); err != nil {
+			t.Fatal(err)
+		}
+		got := <-queries
+		if voice == nil && got.Has("voice") || voice != nil && got.Get("voice") != fmt.Sprint(*voice) {
+			t.Fatalf("unexpected mode: %s", got.Get("voice"))
+		}
+	}
+	params.Voice = Ptr(int64(2))
+	if _, err := client.Rental.Create(context.Background(), params); err == nil {
+		t.Fatal("accepted invalid voice")
+	}
+	if _, err := client.Rental.GetCountWithProviders(context.Background(), RentalGetCountWithProvidersParams{Country: Ptr("UK"), VoiceCount: Ptr(int64(-1))}); err == nil {
+		t.Fatal("accepted invalid voicecount")
+	}
+	if len(queries) != 0 {
+		t.Fatal("invalid request reached the server")
+	}
+}
+
 const secret = "go-local-key-+&?=/"
 
 func TestAll62NamedMethodsWire(t *testing.T) {
