@@ -234,9 +234,18 @@ func (r *Rental) GetCountries(ctx context.Context, options ...RequestOption) (Re
 	return r.client.call(ctx, "rental.getCountries", nil, options...)
 }
 
-// GetDefaultServices calls GET /api/rent.php?method=get_default_services.
+// GetDefaultServices lists services without optional filters.
 func (r *Rental) GetDefaultServices(ctx context.Context, options ...RequestOption) (Response, error) {
-	return r.client.call(ctx, "rental.getDefaultServices", nil, options...)
+	return r.GetDefaultServicesWithParams(ctx, RentalGetDefaultServicesParams{}, options...)
+}
+
+type RentalGetDefaultServicesParams struct {
+	Exclusive *int64 "json:\"exclusive,omitempty\"" // Optional.
+}
+
+// GetDefaultServicesWithParams calls GET /api/rent.php?method=get_default_services.
+func (r *Rental) GetDefaultServicesWithParams(ctx context.Context, params RentalGetDefaultServicesParams, options ...RequestOption) (Response, error) {
+	return r.client.call(ctx, "rental.getDefaultServices", params, options...)
 }
 
 type RentalGetCountriesByServiceParams struct {
@@ -253,10 +262,11 @@ func (r *Rental) GetCountriesByService(ctx context.Context, params RentalGetCoun
 }
 
 type RentalGetDataParams struct {
-	Country *string "json:\"country,omitempty\"" // Required.
-	Dtype   *string "json:\"dtype,omitempty\""   // Optional.
-	Dcount  *int64  "json:\"dcount,omitempty\""  // Optional.
-	Extend  *string "json:\"extend,omitempty\""  // Optional.
+	Country   *string "json:\"country,omitempty\""   // Required.
+	Dtype     *string "json:\"dtype,omitempty\""     // Optional.
+	Dcount    *int64  "json:\"dcount,omitempty\""    // Optional.
+	Extend    *string "json:\"extend,omitempty\""    // Optional.
+	Exclusive *int64  "json:\"exclusive,omitempty\"" // Optional.
 }
 
 // GetData calls GET /api/rent.php?method=getdata.
@@ -271,6 +281,7 @@ type RentalGetDataWithProvidersParams struct {
 	Extend         *string "json:\"extend,omitempty\""          // Optional.
 	OperatorPrices *int64  "json:\"operator_prices,omitempty\"" // Optional.
 	VoiceCount     *int64  "json:\"voicecount,omitempty\""      // Optional.
+	Exclusive      *int64  "json:\"exclusive,omitempty\""       // Optional.
 }
 
 // GetDataWithProviders calls GET /api/rent.php?method=getdataWithProviders.
@@ -279,9 +290,10 @@ func (r *Rental) GetDataWithProviders(ctx context.Context, params RentalGetDataW
 }
 
 type RentalGetCountParams struct {
-	Country *string "json:\"country,omitempty\"" // Required.
-	Dtype   *string "json:\"dtype,omitempty\""   // Optional.
-	Dcount  *int64  "json:\"dcount,omitempty\""  // Optional.
+	Country   *string "json:\"country,omitempty\""   // Required.
+	Dtype     *string "json:\"dtype,omitempty\""     // Optional.
+	Dcount    *int64  "json:\"dcount,omitempty\""    // Optional.
+	Exclusive *int64  "json:\"exclusive,omitempty\"" // Optional.
 }
 
 // GetCount calls GET /api/rent.php?method=getcount.
@@ -294,6 +306,7 @@ type RentalGetCountWithProvidersParams struct {
 	Dtype      *string "json:\"dtype,omitempty\""      // Optional.
 	Dcount     *int64  "json:\"dcount,omitempty\""     // Optional.
 	VoiceCount *int64  "json:\"voicecount,omitempty\"" // Optional.
+	Exclusive  *int64  "json:\"exclusive,omitempty\""  // Optional.
 }
 
 // GetCountWithProviders calls GET /api/rent.php?method=getCountWithProviders.

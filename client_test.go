@@ -61,6 +61,23 @@ func TestRentalVoice(t *testing.T) {
 	}))
 	defer server.Close()
 	client := makeClient(t, Options{APIKey: secret, RentalBaseURL: server.URL})
+	if _, err := client.Rental.GetDefaultServices(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if (<-queries).Has("exclusive") {
+		t.Fatal("unexpected exclusive flag")
+	}
+	for _, value := range []int64{0, 1} {
+		if _, err := client.Rental.GetDefaultServicesWithParams(context.Background(), RentalGetDefaultServicesParams{Exclusive: Ptr(value)}); err != nil {
+			t.Fatal(err)
+		}
+		if (<-queries).Get("exclusive") != fmt.Sprint(value) {
+			t.Fatal("exclusive flag changed")
+		}
+	}
+	if _, err := client.Rental.GetDefaultServicesWithParams(context.Background(), RentalGetDefaultServicesParams{Exclusive: Ptr(int64(2))}); err == nil {
+		t.Fatal("invalid exclusive flag")
+	}
 	params := RentalCreateParams{Country: Ptr("UK"), Service: Ptr("opt20"), Dtype: Ptr("week"), Dcount: Ptr(int64(1))}
 	for _, voice := range []*int64{nil, Ptr(int64(-1)), Ptr(int64(0)), Ptr(int64(1))} {
 		params.Voice = voice

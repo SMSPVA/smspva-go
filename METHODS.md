@@ -38,6 +38,7 @@ Generated from the shared SDK contracts. All methods accept a context and option
 | --- | --- |
 | `client.Rental.GetCountries` | `GET /api/rent.php?method=getcountries` |
 | `client.Rental.GetDefaultServices` | `GET /api/rent.php?method=get_default_services` |
+| `client.Rental.GetDefaultServicesWithParams` | `GET /api/rent.php?method=get_default_services` |
 | `client.Rental.GetCountriesByService` | `GET /api/rent.php?method=get_country_by_service` |
 | `client.Rental.GetData` | `GET /api/rent.php?method=getdata` |
 | `client.Rental.GetDataWithProviders` | `GET /api/rent.php?method=getdataWithProviders` |

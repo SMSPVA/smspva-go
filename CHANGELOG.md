@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- Add the optional `exclusive` flag to `getdata`, `getdataWithProviders`, `getcount`, `getCountWithProviders` and `get_default_services`. Existing requests omit it by default.
+- Use `GetDefaultServicesWithParams` for the new flag. Use keyed literals for the extended request structs.
+
 ## 0.2.0
 
 - Add optional Rental `voice` and `voicecount` filters. Existing calls omit both by default.

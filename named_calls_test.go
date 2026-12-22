@@ -162,7 +162,11 @@ var namedCalls = map[string]func(context.Context, *Client, json.RawMessage) (Res
 		return c.Rental.GetCountries(ctx)
 	},
 	"rental.getDefaultServices": func(ctx context.Context, c *Client, raw json.RawMessage) (Response, error) {
-		return c.Rental.GetDefaultServices(ctx)
+		var p RentalGetDefaultServicesParams
+		if err := json.Unmarshal(raw, &p); err != nil {
+			return Response{}, err
+		}
+		return c.Rental.GetDefaultServicesWithParams(ctx, p)
 	},
 	"rental.getCountriesByService": func(ctx context.Context, c *Client, raw json.RawMessage) (Response, error) {
 		var p RentalGetCountriesByServiceParams
