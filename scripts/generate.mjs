@@ -17,7 +17,13 @@ for(const family of ['activation','rental','email']) {
   source+=`type ${cls} struct { client *Client }\n\n`;
   index+=`## ${cls}\n\n| Method | HTTP |\n| --- | --- |\n`;
   for(const [key,op] of Object.entries(manifest.operations).filter(([,v])=>v.family===family)) {
-    const name=cap(op.jsName), type=cls+name+'Params';
+    const original=cap(op.jsName), type=cls+original+'Params';
+    // Keep the existing variadic RequestOption signature for callers without filters.
+    const name=key==='rental.getDefaultServices' ? original+'WithParams' : original;
+    if(name!==original) {
+      source+='// GetDefaultServices lists services without optional filters.\nfunc (r *Rental) GetDefaultServices(ctx context.Context, options ...RequestOption) (Response,error) {\n return r.GetDefaultServicesWithParams(ctx, RentalGetDefaultServicesParams{}, options...)\n}\n\n';
+      index+='| `client.Rental.GetDefaultServices` | `GET /api/rent.php?method=get_default_services` |\n';
+    }
     if(op.params.length) {
       source+=`type ${type} struct {\n`;
       for(const p of op.params) source+=`  ${field(p.name)} *${({string:'string',integer:'int64',number:'float64',boolean:'bool'})[p.schema.type]} ${JSON.stringify('json:"'+p.name+',omitempty"')} // ${p.required?'Required.':'Optional.'}\n`;
